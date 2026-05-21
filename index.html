@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chiku Project</title>
+    <style>
+        body { background-color: #ffecf2; text-align: center; font-family: 'Courier New', monospace; margin: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .container { background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1); width: 400px; }
+        img { width: 300px; height: 300px; border-radius: 20px; }
+        .btn-wrapper { margin-top: 20px; display: flex; gap: 20px; justify-content: center; }
+        button { padding: 15px 30px; font-size: 20px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        #yesBtn { background-color: #ff007f; color: white; cursor: default; }
+        #noBtn { background-color: #222; color: white; }
+        .runaway { position: fixed; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="displayGif" src="cat1.gif">
+        <h1 id="mainTitle">Do you love me?</h1>
+        <p id="subTitle" style="color: #ff007f;">Chiku is all yours</p>
+
+        <div class="btn-wrapper">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn" onclick="nextStep()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const steps = [
+            {t: "Do you love me?🥹", s: "Chiku is all yours"},
+            {t: "Are you sure?🙁", s: "itni jaldi na matt bolo"},
+            {t: "Ek aur baar fir Soch lo!🥺", s: "🙏"},
+            {t: "Maan jao naaaa!😤", s: "🙂"}
+        ];
+
+        function nextStep() {
+            if (count < 3) {
+                count++;
+                document.getElementById('displayGif').src = "cat" + (count + 1) + ".gif";
+                document.getElementById('mainTitle').innerText = steps[count].t;
+                document.getElementById('subTitle').innerText = steps[count].s;
+            } 
+            
+            // Jab 4th click (count 3) ho jaye
+            if (count === 3) {
+                const noBtn = document.getElementById('noBtn');
+                const yesBtn = document.getElementById('yesBtn');
+                
+                // No button bhagna shuru karega
+                noBtn.classList.add('runaway');
+                noBtn.onmouseover = function() {
+                    noBtn.style.left = Math.random() * 80 + '%';
+                    noBtn.style.top = Math.random() * 80 + '%';
+                };
+
+                // Yes button active hoga aur cat5.gif dikhaye ga
+                yesBtn.style.cursor = "pointer";
+                yesBtn.onclick = function() {
+                    document.getElementById('displayGif').src = "cat5.gif"; // Yahan cat5.gif set kar di
+                    document.getElementById('mainTitle').innerText = "I knew it! You Love me a lot 🥰";
+                    document.getElementById('subTitle').innerText = "🌸🌸s";
+                    yesBtn.style.display = "none";
+                    noBtn.style.display = "none";
+                };
+            }
+        }
+    </script>
+</body>
+</html>
